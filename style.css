@@ -814,7 +814,7 @@ body.map-on #view { overflow: hidden; }
   .map-card:not([hidden]) ~ .map-zoom { display: none; }
 }
 /* 링크 클릭 시 나오는 작은 안내 카드 */
-.link-pop { position: fixed; z-index: 1000; max-width: 360px; min-width: 180px; padding: 10px 12px; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: var(--r-md); box-shadow: var(--shadow); font-size: 13px; }
+.link-pop { position: fixed; z-index: 1000; max-width: min(360px, calc(100vw - 16px)); min-width: 180px; padding: 10px 12px; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: var(--r-md); box-shadow: var(--shadow); font-size: 13px; }
 .link-pop-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .link-pop-url { margin: 2px 0 8px; opacity: .6; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .link-pop-go { width: 100%; padding: 6px 10px; border: 0; border-radius: var(--r-sm); background: var(--fill); color: var(--on-fill, #181a1f); font: inherit; font-weight: 600; cursor: pointer; }
