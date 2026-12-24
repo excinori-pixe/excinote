@@ -189,7 +189,7 @@ kbd { font-family: inherit; font-size: 12px; color: var(--muted); border: 1px so
 #banner .btn.primary:hover { background: var(--accent-soft); border-color: var(--accent); }
 #banner[hidden] { display: none; }
 
-.doc { max-width: var(--measure, 760px); margin: 0 auto; padding: 40px 40px 120px; }
+.doc { max-width: var(--measure, clamp(760px, 72%, 1280px)); margin: 0 auto; padding: 40px 40px 120px; }
 .doc-head { margin-bottom: 8px; }
 .daily-nav { display: flex; align-items: center; gap: 4px; margin-bottom: 18px; }
 .chip { padding: 3px 12px; border-radius: var(--r-pill); border: 1px solid var(--border); font-size: 13px; color: var(--text-2); }
@@ -629,7 +629,7 @@ body.focus .doc { padding-top: 64px; }
 /* ---------- 본문 폭, 백링크 영역 배치 ---------- */
 #view { display: flex; flex-direction: column; }
 .doc { width: 100%; flex: 1 0 auto; display: flex; flex-direction: column; padding-bottom: 32px; }
-.page { width: 100%; max-width: 900px; }
+.page { width: 100%; max-width: clamp(900px, 72%, 1280px); }
 .editor-host { flex: 1 0 auto; display: flex; flex-direction: column; cursor: text; margin-bottom: 40px; }
 .editor-host > .prose { flex: 1 0 auto; min-height: 30vh; }
 .backlinks { margin-top: auto; padding: 14px 16px 16px; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--card); }
@@ -670,7 +670,7 @@ body.focus .doc { padding-top: 64px; }
 
 /* ---------- 데일리 노트: 리플렉트 스타일 (가운데 글, 오른쪽 달력/노트 작업) ---------- */
 .daily-wrap { display: flex; flex: 1 0 auto; width: 100%; align-items: stretch; }
-.daily-wrap > .doc { flex: 1 1 auto; min-width: 0; width: auto; max-width: var(--measure, 760px); margin: 0 auto; }
+.daily-wrap > .doc { flex: 1 1 auto; min-width: 0; width: auto; max-width: var(--measure, clamp(760px, 72%, 1280px)); margin: 0 auto; }
 .daily-title { margin: 4px 0 16px; font-size: 30px; letter-spacing: -.025em; }
 .daily-head { display: flex; align-items: center; gap: 12px; }
 .daily-head .daily-title { flex: 1 1 auto; min-width: 0; }
@@ -714,7 +714,7 @@ body.focus .dpanel { display: none; }
 .daily-wrap .editor-host { margin-bottom: 8px; }
 
 /* ---------- 전체 노트 표 (Reflect 스타일) ---------- */
-.page.wide { max-width: 1240px; }
+.page.wide { max-width: 1280px; }
 .seg { display: inline-flex; border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; background: var(--panel); }
 .seg-b { padding: 6px 14px; font-size: 13.5px; font-weight: 500; color: var(--text-2); border-left: 1px solid var(--border); }
 .seg-b:first-child { border-left: 0; }
@@ -1148,6 +1148,8 @@ body.focus .m-tabs { display: none !important; }
 .pop .toc-list { max-height: 60vh; overflow-y: auto; min-width: 220px; }
 .pop-empty { padding: 10px 12px; color: var(--muted); font-size: 13px; }
 @media (max-width: 1519px) { .toc-float { display: none; } }
+/* 붙박이 목차가 뜨면 글이 목차 자리까지 늘어나지 않게 */
+@media screen and (min-width: 1520px) { #view:has(> .toc-float) > .doc { max-width: min(var(--measure), calc(100% - 428px)); } }
 @media print { .toc, .find-bar { display: none !important; } }
 .extract-box { display: flex; flex-direction: column; gap: 10px; }
 .extract-pre { margin: 0; max-height: 200px; overflow: auto; white-space: pre-wrap; word-break: break-word; font: inherit; font-size: 13px; color: var(--muted); padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--bg); }
